@@ -9,7 +9,6 @@
     "typeorm": "ts-node ./node_modules/typeorm/cli.js",
     "lint": "eslint --ext .ts ."
   },
-  "author": "Amandeep S",
   "license": "ISC",
   "devDependencies": {
     "@types/bcrypt": "^3.0.0",
