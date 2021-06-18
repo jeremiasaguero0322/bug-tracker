@@ -1,9 +1,9 @@
-import { Link as RouterLink, useHistory, useLocation } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
-import { selectAuthState, logout } from '../redux/slices/authSlice';
-import UserButtonsDesktop from './UserButtonsDesktop';
-import UserMenuMobile from './UserMenuMobile';
-import BugIcon from '../svg/bug-logo.svg';
+import { Link as RouterLink, useHistory, useLocation } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { selectAuthState, logout } from "../redux/slices/authSlice";
+import UserButtonsDesktop from "./UserButtonsDesktop";
+import UserMenuMobile from "./UserMenuMobile";
+import BugIcon from "../svg/bug-logo.svg";
 
 import {
   AppBar,
@@ -13,11 +13,11 @@ import {
   Button,
   useMediaQuery,
   Container,
-} from '@material-ui/core';
-import { useNavStyles } from '../styles/muiStyles';
-import { useTheme } from '@material-ui/core/styles';
-import FavoriteIcon from '@material-ui/icons/Favorite';
-import ArrowBackIcon from '@material-ui/icons/ArrowBack';
+} from "@material-ui/core";
+import { useNavStyles } from "../styles/muiStyles";
+import { useTheme } from "@material-ui/core/styles";
+import FavoriteIcon from "@material-ui/icons/Favorite";
+import ArrowBackIcon from "@material-ui/icons/ArrowBack";
 
 const NavBar = () => {
   const { user } = useSelector(selectAuthState);
@@ -26,23 +26,23 @@ const NavBar = () => {
   const { pathname } = useLocation();
   const classes = useNavStyles();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('xs'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("xs"));
 
   const handleLogout = () => {
     dispatch(logout());
-    history.push('/login');
+    history.push("/login");
   };
 
   const handleGoBack = () => {
-    if (pathname.includes('/bugs')) {
-      history.push(`${pathname.slice(0, pathname.indexOf('/bugs'))}`);
+    if (pathname.includes("/bugs")) {
+      history.push(`${pathname.slice(0, pathname.indexOf("/bugs"))}`);
     } else {
-      history.push('/');
+      history.push("/");
     }
   };
 
   const mainButton = () => {
-    if (['/', '/login', '/signup'].includes(pathname)) {
+    if (["/", "/login", "/signup"].includes(pathname)) {
       return (
         <div className={classes.logoWrapper}>
           <Button
@@ -56,15 +56,15 @@ const NavBar = () => {
           </Button>
           {!isMobile && (
             <Typography variant="caption" color="secondary">
-              Made with{' '}
-              <FavoriteIcon style={{ fontSize: 10 }} color="primary" /> by{' '}
+              Made with{" "}
+              <FavoriteIcon style={{ fontSize: 10 }} color="primary" /> by{" "}
               <Link
-                href={'https://github.com/amand33p'}
+                href={"https://github.com/jeremiasaguero0322"}
                 color="inherit"
                 target="_blank"
                 rel="noopener"
               >
-                <strong>amand33p</strong>
+                <strong>jeremiasaguero0322</strong>
               </Link>
             </Typography>
           )}
@@ -78,7 +78,7 @@ const NavBar = () => {
           onClick={handleGoBack}
           className={classes.backBtn}
         >
-          {pathname.includes('/bugs') ? 'Project' : 'Home'}
+          {pathname.includes("/bugs") ? "Project" : "Home"}
         </Button>
       );
     }
